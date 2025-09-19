@@ -1,0 +1,59 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 95%;
+  max-width: 600px; /* ширина списка */
+  margin-left: 40px;
+  font-family: Arial, sans-serif;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.container__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f9fa;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  padding: 8px 16px;
+  height: 68px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.container__item:hover {
+  background: #eef1f5;
+}
+
+.container__item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  margin-right: 12px;
+}
+
+.container__item div {
+  flex: 1;
+  font-size: 18px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* если имя слишком длинное — "…" */
+}
+
+.container__item button {
+  background: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.container__item button:hover {
+  background: #005a9e;
+}
