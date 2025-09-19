@@ -543,84 +543,88 @@ const Calendar = () => {
   };
 
   const Window = ({ event, closeModal }) => {
-    const handleAccept = async () => {
-      try {
-        const response = await axios.post(`https://ipa-8w10.onrender.com/conf`, { 
-          "token": localStorage.getItem('token'), 
-          "idd": event.id 
-        });
-        console.log('Событие принято:', response.data);
-        closeModal();
-        // Перезагружаем события после принятия
-        window.location.reload();
-      } catch (error) {
-        console.error('Ошибка при принятии события:', error);
-      }
-    };
-    
-    const handleReject = async () => {
-      try {
-        const response = await axios.post(`https://ipa-8w10.onrender.com/reject`, { 
-          "token": localStorage.getItem('token'), 
-          "idd": event.id 
-        });
-        console.log('Событие отклонено:', response.data);
-        closeModal();
-        // Перезагружаем события после отклонения
-        window.location.reload();
-      } catch (error) {
-        console.error('Ошибка при отказе от события:', error);
-      }
-    };
+  const handleAccept = async () => {
+    try {
+      const response = await axios.post(`https://ipa-8w10.onrender.com/conf`, { 
+        "token": localStorage.getItem('token'), 
+        "idd": event.id 
+      });
+      console.log('Событие принято:', response.data);
+      closeModal();
+      window.location.reload();
+    } catch (error) {
+      console.error('Ошибка при принятии события:', error);
+    }
+  };
+  
+  const handleReject = async () => {
+    try {
+      const response = await axios.post(`https://ipa-8w10.onrender.com/reject`, { 
+        "token": localStorage.getItem('token'), 
+        "idd": event.id 
+      });
+      console.log('Событие отклонено:', response.data);
+      closeModal();
+      window.location.reload();
+    } catch (error) {
+      console.error('Ошибка при отказе от события:', error);
+    }
+  };
 
-    const formatDate = (dateStr) => {
-      try {
-        const date = new Date(dateStr);
-        if (isNaN(date.getTime())) {
-          return 'Невалидная дата';
-        }
-        return date.toLocaleString('ru', { 
-          year: 'numeric', 
-          month: 'long', 
-          day: 'numeric', 
-          hour: '2-digit', 
-          minute: '2-digit' 
-        });
-      } catch (error) {
-        console.error('Ошибка форматирования даты:', dateStr, error);
-        return 'Ошибка даты';
+  const formatDate = (dateStr) => {
+    try {
+      const date = new Date(dateStr);
+      if (isNaN(date.getTime())) {
+        return 'Невалидная дата';
       }
-    };
+      return date.toLocaleString('ru', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric', 
+        hour: '2-digit', 
+        minute: '2-digit' 
+      });
+    } catch (error) {
+      console.error('Ошибка форматирования даты:', dateStr, error);
+      return 'Ошибка даты';
+    }
+  };
 
-    return (
-      <>
-        <div className="modalBackground">
-          <div className={styles.gridS}>
-            <div className={styles.block}>
-              <div className={styles.name}>
-                Событие: {event.title} {event.extendedProps?.username || ''}
-              </div>
-              <div className={styles.time}>
-                Время: {event.allDay 
-                  ? 'Весь день' 
-                  : `${formatDate(event.start)}${event.end ? ` - ${formatDate(event.end)}` : ''}`
-                }
-              </div>
-              <div className={styles.btnGroup}>
-                <button className={styles.btn} onClick={handleAccept}>
-                  <span>Принять</span>
-                </button>
-                <button className={styles.btn2} onClick={handleReject}>
-                  <span>Отклонить</span>
-                </button>
-              </div>
+  return (
+    <>
+      <div className="modalBackground">
+        <div className={styles.gridS}>
+          <div className={styles.block}>
+            {/* Кнопка закрытия с иконкой крестика */}
+            <button className={styles.closebtn} onClick={closeModal} title="Закрыть">
+           <svg viewBox="0 0 16 16">
+            <path d="M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z" />
+          </svg>
+            </button>
+            
+            <div className={styles.name}>
+              Запрос на запись: {event.extendedProps?.username || ''}
+            </div>
+            <div className={styles.time}>
+              Время: {event.allDay 
+                ? 'Весь день' 
+                : `${formatDate(event.start)}${event.end ? ` - ${formatDate(event.end)}` : ''}`
+              }
+            </div>
+            <div className={styles.btnGroup}>
+              <button className={styles.btn} onClick={handleAccept}>
+                <span>Принять</span>
+              </button>
+              <button className={styles.btn2} onClick={handleReject}>
+                <span>Отклонить</span>
+              </button>
             </div>
           </div>
         </div>
-      </>
-    );
-  };
-
+      </div>
+    </>
+  );
+};
   return (
     <>
       <style>

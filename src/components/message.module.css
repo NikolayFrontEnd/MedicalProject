@@ -231,7 +231,7 @@ display: grid;
 .block{
     flex-direction: column;
     padding-left: 10px;
-    height: 120px;
+    height: 150px;
     width:600px;
     padding: 30px;
     display:flex;
@@ -256,3 +256,54 @@ background-color: rgb(216, 240, 245);
   }  
 
   /*  */
+
+.block {
+    flex-direction: column;
+    padding-left: 10px;
+    height: 150px;
+    width: 600px;
+    padding: 30px;
+    display: flex;
+    background-color: rgb(216, 240, 245);
+    border-radius: 25px; 
+    box-shadow: 0 6px 14px rgba(0, 0, 0.1, 0.4);
+    position: relative; /* Добавлено для позиционирования кнопки закрытия */
+}
+
+/* Стили для кнопки закрытия */
+.closebtn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.closebtn:hover {
+    background: #d81620; /* Красный на hover, как у вашей .btn2 */
+    border-color: #d81620;
+    transform: scale(1.1); /* Лёгкое масштабирование для анимации */
+    box-shadow: 0 4px 12px rgba(216, 22, 32, 0.3);
+}
+
+.closebtn svg {
+    width: 16px;
+    height: 16px;
+    color: #666; /* Цвет иконки по умолчанию */
+    transition: color 0.3s ease;
+}
+
+.closebtn:hover svg {
+    color: #fff; /* Белый на hover */
+}
+
